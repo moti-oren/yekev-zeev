@@ -96,7 +96,7 @@ h1, h2, p, figure { margin: 0; }
 .opening-link span:last-child { font-size: 1.5rem; }
 .hero-logo::before, .hero-logo::after {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background-image: url('assets/wine-stains.png'); background-repeat: no-repeat;
+  background-image: url('assets/branding/wine-stains.png'); background-repeat: no-repeat;
   background-size: auto 100%; opacity: .44; pointer-events: none;
 }
 .hero-logo::before { background-position: left bottom; clip-path: inset(45% 50% 0 0); }

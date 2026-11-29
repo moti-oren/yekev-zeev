@@ -79,7 +79,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-1",
-  "src": "har-adar-1.jpg",
+  "src": "photos/har-adar-1.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -95,7 +95,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-2",
-  "src": "har-adar-2.jpg",
+  "src": "photos/har-adar-2.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -111,7 +111,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-3",
-  "src": "har-adar-3.jpg",
+  "src": "photos/har-adar-3.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -127,7 +127,7 @@ const galleryPhotos=[
  },
  {
   "id": "tasting",
-  "src": "har-adar-4.jpg",
+  "src": "photos/har-adar-4.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -143,7 +143,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-5",
-  "src": "har-adar-5.jpg",
+  "src": "photos/har-adar-5.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -159,7 +159,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-6",
-  "src": "har-adar-6.jpg",
+  "src": "photos/har-adar-6.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -175,7 +175,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-7",
-  "src": "har-adar-7.jpg",
+  "src": "photos/har-adar-7.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -191,7 +191,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-8",
-  "src": "har-adar-8.jpg",
+  "src": "photos/har-adar-8.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {
@@ -207,7 +207,7 @@ const galleryPhotos=[
  },
  {
   "id": "har-adar-9",
-  "src": "har-adar-9.jpg",
+  "src": "photos/har-adar-9.jpg",
   "width": 1800,
   "height": 1200,
   "caption": {

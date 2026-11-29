@@ -1,7 +1,8 @@
 # Personal winery photo library — 2026-11-23
 
 The gallery includes all 22 distinct personal photographs supplied for the
-site: the 13 recent photographs and nine existing `../har-adar-*.jpg` images.
+site: the 13 recent photographs and nine existing `har-adar-*.jpg` images.
+All 22 photographs are stored together in this folder.
 The first three are featured; the other 19 appear in the expandable gallery.
 Each image has a French, English and Hebrew caption and alt description in
 `galleryPhotos` in `../../app.js`. The first three metadata entries match the
@@ -28,7 +29,7 @@ that these facilities belong to the winery. Paris photographs identify Paris.
 | tasting-in-paris.jpg | d83e7ca3-fa0b-4afe-be23-d7721ee62cb5.jpg |
 | petite-syrah-in-paris.jpg | fe513256-c963-4a94-a24a-7f28eaec6049.jpg |
 
-The existing `../france.jpg` is another version of the shared-tasting photograph
+The archived `../archive/france.jpg` is another version of the shared-tasting photograph
 and is represented once by `shared-tasting.jpg`.
 
 The owner explicitly excluded the generic images `beautiful-view-wine.jpg`,
