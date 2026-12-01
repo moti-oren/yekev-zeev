@@ -26,7 +26,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 6.875rem; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height, 5rem); }
 body { margin: 0; background: var(--paper) var(--paper-grain); color: var(--ink); }
 a { color: inherit; text-underline-offset: .3em; }
 button, input, textarea { font: inherit; }
@@ -39,9 +39,12 @@ h1, h2, p, figure { margin: 0; }
 
 /* One outer alignment for navigation, editorial sections and footer. */
 .header {
+  position: sticky; top: 0; z-index: 8;
+  background: rgb(247 243 234 / 89%); backdrop-filter: blur(8px);
   display: flex; align-items: center; justify-content: space-between;
-  gap: var(--space-4); padding: 1rem var(--page-inset);
+  gap: var(--space-4); padding: 16px var(--page-inset);
 }
+.header.is-scrolled { box-shadow: 0 4px 14px -5px rgb(38 20 23 / 16%); }
 .brand { display: flex; align-items: center; text-decoration: none; white-space: nowrap; }
 /* Neutralize the light French lettering layered over the dark Hebrew mark. */
 .brand img {
@@ -89,11 +92,11 @@ h1, h2, p, figure { margin: 0; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   width: 100%; min-height: calc(100svh - var(--header-height, 100px));
   padding: 3.75rem var(--page-inset) 6.875rem;
-  background: var(--paper) var(--paper-grain); scroll-margin-top: var(--header-height, 100px);
+  background: var(--paper) var(--paper-grain);
 }
 .hero-logo img {
   width: min(90%, 81rem); max-height: 49.5svh; height: auto; object-fit: contain;
-  filter: url(#logo-ink);
+  filter: url(#logo-script-opacity) url(#logo-ink);
 }
 .opening-link {
   position: absolute; bottom: var(--space-4); min-height: 3rem;
@@ -136,7 +139,7 @@ h1, h2, p, figure { margin: 0; }
   gap: var(--space-2);
   margin-block-end: clamp(4rem, 7vw, 7rem);
 }
-.button, .hero-contact {
+.button, .hero-contact, .more-gallery summary {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3.125rem; padding: .8125rem var(--space-3);
   border: 1px solid transparent; text-decoration: none; cursor: pointer;
@@ -179,8 +182,8 @@ h1, h2, p, figure { margin: 0; }
   filter: saturate(.92) contrast(1.03);
 }
 .hero-photo::after {
-  content: ''; position: absolute; inset: 48% 0 0; pointer-events: none;
-  background: linear-gradient(to top, rgb(18 16 13 / 54%), transparent);
+  content: ''; position: absolute; inset: 62% 0 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / 45%), transparent);
 }
 .hero-photo figcaption {
   position: absolute; z-index: 1; bottom: clamp(1.75rem, 3vw, 3rem);
@@ -270,13 +273,19 @@ h1, h2, p, figure { margin: 0; }
 }
 .gallery-grid figcaption { padding-top: var(--space-2); color: var(--muted); font-size: .9375rem; line-height: 1.6; }
 .gallery-grid [data-photo=vineyard] img { object-position: 50% 35%; }
-.gallery-grid [data-photo=sharing] img { object-position: 35% 45%; }
+.gallery-grid [data-photo=bottle] img {
+  object-fit: contain; padding: .5rem; background: #eae5db;
+}
+.gallery-grid [data-photo=sharing] img { filter: sepia(.13) saturate(.92) contrast(.97) brightness(.97); object-position: 35% 45%; }
 #more-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #more-photos [data-photo=tasting] img { object-position: 42% 45%; }
 .more-gallery { margin-top: var(--group-space); }
 .more-gallery summary {
-  cursor: pointer; min-height: 2.75rem; width: fit-content; padding: .5rem .75rem;
-  background: var(--surface); color: var(--wine); border-radius: .25rem;
+  display: list-item; width: fit-content; align-content: center;
+  background: transparent; color: var(--wine); border-color: rgb(24 60 50 / 45%); border-radius: 3px;
+}
+.more-gallery summary:is(:hover, :focus-visible) {
+  background: rgb(24 60 50 / 6%); border-color: var(--wine);
 }
 .more-gallery[open] summary { margin-bottom: var(--group-space); }
 
@@ -342,7 +351,13 @@ h1, h2, p, figure { margin: 0; }
   .field-error { animation: field-error-enter 160ms ease-out; }
 }
 .form-note { color: var(--muted); margin: 0 0 var(--form-gap); }
-.contact .button { background: var(--wine); color: var(--paper); }
+.contact label:has(:required) > span::after {
+  content: '*' / ''; margin-inline-start: .25em; color: var(--contact-accent);
+}
+.send-he, :root:lang(he) .contact [data-i=send] { display: none; }
+:root:lang(he) .send-he { display: inline; }
+[dir=rtl] .map-link svg { transform: scaleX(-1); }
+.contact .button { border-radius: 3px; background: var(--wine); color: var(--paper); }
 .contact .button:focus-visible { background: #234d40; }
 @media (hover: hover) and (pointer: fine) {
   .contact .button:hover { background: #234d40; }
@@ -397,7 +412,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 @media (min-width: 1500px) { .hero { min-height: 47.5rem; } }
 @media (max-width: 1000px) {
-  .header { flex-wrap: wrap; gap: var(--space-2); padding-block: .75rem; }
+  .header { flex-wrap: wrap; gap: .25rem var(--space-2); }
   .nav { order: 3; width: 100%; justify-content: center; }
   .hero { min-height: 38.75rem; }
   #more-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -410,11 +425,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .section-heading { grid-template-columns: 1fr; gap: var(--space-4); }
 }
 @media (max-width: 650px) {
-  html { scroll-padding-top: 1.25rem; }
   .header { column-gap: .5rem; }
   .nav { gap: .25rem clamp(1rem, 5vw, 2rem); flex-wrap: wrap; }
   .languages a { padding-inline: .4375rem; min-width: 2.25rem; }
-  .hero-logo { min-height: calc(85svh - var(--header-height, 145px)); padding: 2.5rem var(--page-inset) 6.25rem; }
+  .hero-logo { padding: 2.5rem var(--page-inset) 6.25rem; }
   .hero-logo img { max-height: 40.5svh; }
   .hero-logo::before, .hero-logo::after { background-size: auto 60%; }
   .opening-link { bottom: var(--space-3); }
@@ -438,7 +452,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .languages a { min-width: 2rem; padding-inline: .25rem; }
 }
 @media (min-width: 901px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+  html { scroll-snap-type: y proximity; }
   .hero-logo, .hero, .section { scroll-snap-align: start; }
   footer { scroll-snap-align: end; }
   .hero, .section { scroll-margin-top: 0; }

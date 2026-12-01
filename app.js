@@ -585,6 +585,12 @@ dialog.addEventListener('close',()=>{
  opener?.focus();
 });
 const header=document.querySelector('.header');
+function updateHeaderShadow() {
+  header.classList.toggle('is-scrolled', window.scrollY > 0);
+}
+updateHeaderShadow();
+window.addEventListener('scroll', updateHeaderShadow, {passive: true});
+window.addEventListener('pageshow', updateHeaderShadow);
 new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',header.getBoundingClientRect().height+'px')).observe(header);
 
 // Animate the native disclosure without changing its keyboard or no-JS fallback.

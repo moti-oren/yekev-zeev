@@ -73,7 +73,7 @@ h2 { font-size: var(--size-heading); line-height: 1.2; }
 }
 
 .story-copy { max-inline-size: 56ch; }
-.story-copy .lead {
+.story-copy .lead, .tasting-description [data-i=galleryIntro] {
   font-family: var(--font-display);
   font-size: clamp(1.375rem, 1.15rem + .6vw, 1.625rem);
   font-weight: 400;
@@ -81,7 +81,7 @@ h2 { font-size: var(--size-heading); line-height: 1.2; }
   letter-spacing: 0;
   text-wrap: balance;
 }
-:root:lang(he) .story-copy .lead {
+:root:lang(he) :is(.story-copy .lead, .tasting-description [data-i=galleryIntro]) {
   /* Use one Hebrew/Latin face for the entire bilingual sentence. */
   font-family: 'FrankRuehl', 'Times New Roman', serif;
 }
@@ -133,7 +133,6 @@ h2 { font-size: var(--size-heading); line-height: 1.2; }
 
 .gallery .eyebrow { letter-spacing: .06em; }
 .tasting-description { line-height: 1.75; }
-.tasting-description [data-i=galleryIntro] { font-size: 1.125em; font-weight: 500; }
 .hero .eyebrow { letter-spacing: .12em; }
 :lang(he) .hero .eyebrow { letter-spacing: .045em; }
 
@@ -143,7 +142,7 @@ h2 { font-size: var(--size-heading); line-height: 1.2; }
   line-height: 1.5;
   letter-spacing: .015em;
 }
-.button, .hero-contact { font-weight: 600; }
+.button, .hero-contact, .more-gallery summary { font-weight: 600; }
 .hero-foot {
   font-size: var(--text-small);
   line-height: 1.6;
