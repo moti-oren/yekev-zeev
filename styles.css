@@ -64,7 +64,7 @@ h1, h2, p, figure { margin: 0; }
   transition: transform 180ms ease-out;
 }
 [dir=rtl] .nav a::after { transform-origin: right center; }
-.nav a[aria-current=location] { background: var(--surface); color: var(--wine); }
+.nav a[aria-current=location] { color: var(--burgundy); font-weight: 600; }
 .nav a[aria-current=location]::after { display: none; }
 .nav a:focus-visible { color: var(--wine); }
 .nav a:focus-visible::after { transform: scaleX(1); }
