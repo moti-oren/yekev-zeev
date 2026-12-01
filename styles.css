@@ -20,7 +20,6 @@
   --space-5: 3rem;
   --section-space: clamp(5rem, 9vw, 8rem);
   --column-gap: clamp(3rem, 8vw, 8rem);
-  --flow-space: clamp(1.75rem, 2.5vw, 2.5rem);
   --group-space: clamp(2.5rem, 4vw, 4rem);
   --gallery-gap: clamp(1.25rem, 3vw, 2.5rem);
   color-scheme: light;
@@ -234,14 +233,15 @@ h1, h2, p, figure { margin: 0; }
   background: var(--story-wine);
 }
 .signature span { display: block; margin-top: var(--space-1); color: var(--muted); }
-.story-copy > p { margin-bottom: var(--flow-space); color: var(--muted); }
+.story-copy > p { color: var(--muted); }
+.story-copy > p + p { margin-block-start: var(--space-2); }
+.story-copy > .lead + p { margin-block-start: var(--space-4); }
 .story-copy .lead { color: var(--ink); }
 .story-copy .lead bdi { color: var(--story-wine); }
 /* The English translation is plain text. Show its marked-up equivalent. */
 .story-lead-en, :root:lang(en) .lead > [data-i=storyLead] { display: none; }
 :root:lang(en) .story-lead-en { display: inline; }
-.story-copy > p:last-of-type { margin-block-end: 0; }
-.story-note { margin-block-start: 1.5rem; color: #49403a; }
+.story-note { margin-block-start: var(--space-3); color: #49403a; }
 .story-note p { margin: 0; }
 .section-heading {
   display: grid;
@@ -253,7 +253,8 @@ h1, h2, p, figure { margin: 0; }
 .gallery .eyebrow { color: #6b232b; }
 .tasting-description { max-inline-size: 60ch; color: var(--muted); }
 .tasting-description p + p { margin-block-start: var(--space-2); }
-.tasting-description [data-i=galleryIntro] { color: var(--ink); margin-block-end: var(--space-3); }
+.tasting-description [data-i=galleryIntro] { color: var(--ink); }
+.tasting-description [data-i=galleryIntro] + p { margin-block-start: var(--space-4); }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2vw, 24px); }
 .gallery-grid figure { min-width: 0; }
 .gallery-grid a { border-radius: 3px; position: relative; overflow: hidden; background: #ded5cd; display: block; cursor: zoom-in; }
@@ -296,7 +297,7 @@ h1, h2, p, figure { margin: 0; }
   background: #f1eee7; color: var(--ink);
 }
 .contact .eyebrow { color: var(--contact-accent); margin-bottom: var(--space-3); }
-.contact-copy > p:not(.eyebrow) { margin-top: var(--flow-space); color: var(--muted); max-inline-size: 38ch; }
+.contact-copy > p:not(.eyebrow) { margin-block-start: 1.75rem; color: var(--muted); max-inline-size: 38ch; }
 .contact-email { margin-block-start: var(--group-space); }
 .contact-email::before {
   content: ''; display: block; width: 36px; height: 1px;
