@@ -195,7 +195,26 @@ h1, h2, p, figure { margin: 0; }
   column-gap: clamp(2rem, 4vw, 4rem);
   --story-wine: #6b232b;
   position: relative;
+  isolation: isolate;
   row-gap: 0;
+}
+.story::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  --stain-inset: clamp(.5rem, 2vw, 2rem);
+  --ring-side: left;
+  --drops-side: right;
+  background:
+    url('assets/branding/story-wine-stain.png') var(--ring-side) var(--stain-inset) bottom var(--stain-inset) / clamp(6rem, 17vw, 15rem) auto no-repeat,
+    url('assets/branding/story-wine-drops.png') var(--drops-side) var(--stain-inset) top var(--stain-inset) / clamp(3.5rem, 8vw, 7.5rem) auto no-repeat;
+  opacity: .24;
+  pointer-events: none;
+}
+.story:dir(rtl)::before {
+  --ring-side: right;
+  --drops-side: left;
 }
 .story::after {
   content: '';
